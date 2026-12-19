@@ -11,13 +11,13 @@ iframe[hidden]{display:none}main.small iframe{max-width:390px}
 @media(max-width:720px){header{display:flex;justify-content:center;padding:0 4px}strong,#size{display:none}button{font-size:12px;padding:10px 12px}}
 </style></head><body><header><strong>Kitchen Cabinets Deal</strong><nav aria-label="Варіанти дизайну"><button>V3 · ARK</button><button>V4 · Studio</button><button>V5 · Slate</button></nav><button id="size" aria-pressed="false">390 px</button></header><main></main>
 <script>
-const pages=["/v3/","/v4/","/v5/"];
+const pages=["./v3/","./v4/","./v5/"];
 const main=document.querySelector('main'),buttons=[...document.querySelectorAll('nav button')],frames=[],size=document.getElementById('size');
 function activate(i){
  if(!frames[i]){
   const f=frames[i]=document.createElement('iframe');
   f.title=buttons[i].textContent;
-  f.src=location.protocol==='file:'?'.'+pages[i]+'index.html':pages[i];
+  f.src=location.protocol==='file:'?pages[i]+'index.html':pages[i];
   main.append(f);
  }
  frames.forEach((f,k)=>{f.hidden=k!==i});
